@@ -1,4 +1,12 @@
-import { AfterViewInit, Component, HostListener, OnDestroy, OnInit, signal } from '@angular/core';
+import {
+  AfterViewInit,
+  Component,
+  HostListener,
+  OnDestroy,
+  OnInit,
+  computed,
+  signal,
+} from '@angular/core';
 
 interface NavLink {
   id: string;
@@ -94,7 +102,9 @@ export class App implements OnInit, AfterViewInit, OnDestroy {
 
   protected readonly name = 'Daniel D';
   protected readonly role = 'Frontend Developer';
-  protected readonly photo = 'assets/daniel-dark.jpg';
+  protected readonly photo = computed(() =>
+    this.isDark() ? 'assets/daniel-dark.jpg' : 'assets/daniel-light.jpeg',
+  );
   protected readonly resumeUrl = 'assets/daniel-d-resume.pdf';
   protected readonly tagline =
     'I build fast, scalable Angular interfaces for enterprise banking products — clean code, measurable performance wins.';
@@ -216,7 +226,7 @@ export class App implements OnInit, AfterViewInit, OnDestroy {
     { label: 'Core', items: ['Angular', 'React', 'TypeScript', 'JavaScript', 'RxJS', 'Signals'] },
     { label: 'Styling', items: ['SCSS', 'SASS', 'CSS', 'Tailwind', 'Angular Material'] },
     { label: 'Backend', items: ['Node.js', 'Express', 'MongoDB'] },
-    { label: 'Tooling', items: ['Angular CLI', 'Git', 'GitLab', 'JIRA', 'Figma'] },
+    { label: 'Tooling', items: ['Angular CLI', 'Git', 'GitLab', 'JIRA', 'Figma', 'Vercel'] },
     { label: 'Testing & Data', items: ['Jest', 'Cypress', 'Unit Testing', 'REST', 'Dataflow'] },
     { label: 'Other', items: ['Java', 'Python'] },
   ];
@@ -252,6 +262,17 @@ export class App implements OnInit, AfterViewInit, OnDestroy {
       blurb:
         'Professional-level certification in architecting and designing scalable, production-grade Claude-powered systems.',
       image: 'assets/certificates/anthropic-claude-architect.png',
+    },
+  ];
+
+  protected readonly awards: CertificationItem[] = [
+    {
+      title: 'USTAR — Super Star Award',
+      issuer: 'UST Global',
+      level: 'Super Star',
+      blurb:
+        'Recognized company-wide with the USTAR Super Star Award for outstanding contribution and impact.',
+      image: 'assets/USTAR.jpeg',
     },
   ];
 
