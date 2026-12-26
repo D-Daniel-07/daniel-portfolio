@@ -209,7 +209,7 @@
           (mousemove)="onPhotoMouseMove($event)"
           (mouseleave)="onPhotoMouseLeave()"
         >
-          <img class="hero__photo" [src]="photo" alt="Portrait of {{ name }}" />
+          <img class="hero__photo" [src]="photo()" alt="Portrait of {{ name }}" />
         </div>
         <span class="hero__badge hero__badge--bottom">
           <span class="status-dot"></span>
@@ -400,6 +400,37 @@
             <span class="view-cert">
               <svg class="icon icon--xs"><use href="#icon-search"></use></svg>
               View Certificate
+            </span>
+          }
+        </div>
+      }
+    </div>
+
+    <h3 class="subsection-title reveal">Awards &amp; Recognition</h3>
+    <div class="certifications">
+      @for (award of awards; track award.title; let i = $index) {
+        <div
+          class="cert-card reveal"
+          [class.is-clickable]="award.image"
+          [style.transition-delay.ms]="i * 90"
+          (click)="openCertificate(award, award.issuer)"
+          role="button"
+          tabindex="0"
+          (keydown.enter)="openCertificate(award, award.issuer)"
+        >
+          <div class="cert-card__top">
+            <span class="cert-card__mark">
+              <svg class="icon icon--sm"><use href="#icon-award"></use></svg>
+            </span>
+            <span class="cert-card__level">{{ award.level }}</span>
+          </div>
+          <h4>{{ award.title }}</h4>
+          <p class="cert-card__issuer">{{ award.issuer }}</p>
+          <p class="cert-card__blurb">{{ award.blurb }}</p>
+          @if (award.image) {
+            <span class="view-cert">
+              <svg class="icon icon--xs"><use href="#icon-search"></use></svg>
+              View Award
             </span>
           }
         </div>
