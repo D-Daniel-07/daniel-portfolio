@@ -1,0 +1,153 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg: #1a1a1c;
+  --bg-alt: #202023;
+  --surface: #2a2b2e;
+  --surface-hover: #333436;
+  --border: rgba(221, 225, 230, 0.1);
+  --text: #edeff2;
+  --text-muted: #a6acb4;
+  --accent: #9aa5b2;
+  --accent-rgb: 154, 165, 178;
+  --accent-2: #1b8a5a;
+  --accent-2-rgb: 27, 138, 90;
+  --accent-grad: linear-gradient(135deg, #9aa5b2 0%, #4b5563 100%);
+  --hover: #e5e4e2;
+  --hover-rgb: 229, 228, 226;
+  --hover-grad: linear-gradient(135deg, #f2f1ef 0%, #c6c4c0 100%);
+  --hover-text: #141517;
+  --anthropic-grad: linear-gradient(135deg, #d97757 0%, #e8a37c 100%);
+  --cert-accent-text: #e8a37c;
+  --font-head: 'Space Grotesk', 'Inter', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --shadow: 0 20px 60px -20px rgba(0, 0, 0, 0.6);
+  --nav-glass: rgba(26, 26, 28, 0.8);
+  --nav-glass-solid: rgba(26, 26, 28, 0.97);
+  --grid-line: rgba(221, 225, 230, 0.03);
+
+  --lamp-metal: linear-gradient(180deg, #eef1f5 0%, #c7cfd9 45%, #8d99a8 100%);
+  --lamp-metal-knob: radial-gradient(circle at 35% 25%, #fbfcfe 0%, #c3cbd6 55%, #808b99 100%);
+  --lamp-bulb-bg: radial-gradient(circle at 35% 28%, #f5f7fa 0%, #cfd6df 55%, #99a4b2 100%);
+  --lamp-bulb-border: #a9b3c0;
+  --lamp-bulb-icon: #4d5664;
+  --lamp-glow: rgba(185, 196, 212, 0.55);
+
+  color-scheme: dark;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+:root[data-theme='light'] {
+  --bg: #faf3e6;
+  --bg-alt: #f1e6ce;
+  --surface: #ffffff;
+  --surface-hover: #fffbf3;
+  --border: rgba(59, 42, 30, 0.14);
+  --text: #3b2a1e;
+  --text-muted: #6e5b4b;
+  --cert-accent-text: #b4572f;
+  --accent: #cfa233;
+  --accent-rgb: 207, 162, 51;
+  --accent-2: #1b8a5a;
+  --accent-2-rgb: 27, 138, 90;
+  --accent-grad: linear-gradient(135deg, #cfa233 0%, #8a5a00 100%);
+  --hover: #8c5a2b;
+  --hover-rgb: 140, 90, 43;
+  --hover-grad: linear-gradient(135deg, #a66a3d 0%, #6e4423 100%);
+  --hover-text: #ffffff;
+  --shadow: 0 20px 50px -24px rgba(59, 42, 30, 0.2);
+  --nav-glass: rgba(250, 243, 230, 0.82);
+  --nav-glass-solid: rgba(250, 243, 230, 0.97);
+  --grid-line: rgba(59, 42, 30, 0.05);
+
+  --lamp-metal: linear-gradient(180deg, #fff3d4 0%, #f3c65f 45%, #b8860b 100%);
+  --lamp-metal-knob: radial-gradient(circle at 35% 25%, #fff8e1 0%, #f2c75f 55%, #a9760a 100%);
+  --lamp-bulb-bg: radial-gradient(circle at 35% 28%, #fff6da 0%, #ffd166 55%, #d6962a 100%);
+  --lamp-bulb-border: #e8b24a;
+  --lamp-bulb-icon: #7a4e00;
+  --lamp-glow: rgba(255, 199, 84, 0.65);
+
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ---------- Theme-switch reveal (View Transitions API) ---------- */
+::view-transition-old(root) {
+  animation: none;
+}
+
+::view-transition-new(root) {
+  animation: theme-reveal 1.15s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+  filter: url(#paint-pour);
+}
+
+@keyframes theme-reveal {
+  from {
+    clip-path: polygon(
+      0 0, 0 100%,
+      -6% 100%, -2% 83%, -8% 67%, -1% 50%, -7% 33%, -2% 17%, -5% 0%
+    );
+  }
+  to {
+    clip-path: polygon(
+      0 0, 0 100%,
+      112% 100%, 108% 83%, 115% 67%, 106% 50%, 113% 33%, 107% 17%, 110% 0%
+    );
+  }
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-head);
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--hover-text);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--surface-hover);
+  border-radius: 10px;
+}
