@@ -209,8 +209,9 @@ export class App implements OnInit, AfterViewInit, OnDestroy {
   ];
 
   protected readonly skillGroups: SkillGroup[] = [
-    { label: 'Core', items: ['Angular', 'TypeScript', 'JavaScript', 'RxJS', 'Signals'] },
+    { label: 'Core', items: ['Angular', 'React', 'TypeScript', 'JavaScript', 'RxJS', 'Signals'] },
     { label: 'Styling', items: ['SCSS', 'SASS', 'CSS', 'Tailwind', 'Angular Material'] },
+    { label: 'Backend', items: ['Node.js', 'Express', 'MongoDB'] },
     { label: 'Tooling', items: ['Angular CLI', 'Git', 'GitLab', 'JIRA', 'Figma'] },
     { label: 'Testing & Data', items: ['Jest', 'Cypress', 'Unit Testing', 'REST', 'Dataflow'] },
     { label: 'Other', items: ['Java', 'Python'] },
