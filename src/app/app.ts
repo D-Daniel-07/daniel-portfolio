@@ -84,13 +84,17 @@ export class App implements OnInit, AfterViewInit, OnDestroy {
   protected readonly introTypedCommand = signal('');
   protected readonly introLines = signal<string[]>([]);
   private readonly introCommand = 'npm run build daniel-portfolio';
-  private readonly introLogLines = ['compiling components', 'optimizing assets', 'build complete — welcome'];
+  private readonly introLogLines = [
+    'compiling components',
+    'optimizing assets',
+    'build complete — welcome',
+  ];
   private introCharIndex = 0;
   private readonly introTimers: ReturnType<typeof setTimeout>[] = [];
 
   protected readonly name = 'Daniel D';
   protected readonly role = 'Frontend Developer';
-  protected readonly photo = 'assets/daniel.jpg';
+  protected readonly photo = 'assets/daniel-dark.jpg';
   protected readonly resumeUrl = 'assets/daniel-d-resume.pdf';
   protected readonly tagline =
     'I build fast, scalable Angular interfaces for enterprise banking products — clean code, measurable performance wins.';
@@ -229,21 +233,24 @@ export class App implements OnInit, AfterViewInit, OnDestroy {
       title: 'Claude Associate Foundation',
       issuer: 'Anthropic',
       level: 'Foundation',
-      blurb: 'Certified in the fundamentals of working with Claude — core capabilities, prompting, and safe, effective everyday use.',
+      blurb:
+        'Certified in the fundamentals of working with Claude — core capabilities, prompting, and safe, effective everyday use.',
       image: 'assets/certificates/anthropic-claude-associate.png',
     },
     {
       title: 'Claude Developer Foundation',
       issuer: 'Anthropic',
       level: 'Foundation',
-      blurb: 'Certified in building applications with the Claude API and SDKs, including tool use and integration patterns.',
+      blurb:
+        'Certified in building applications with the Claude API and SDKs, including tool use and integration patterns.',
       image: 'assets/certificates/anthropic-claude-developer.png',
     },
     {
       title: 'Claude Architect Professional',
       issuer: 'Anthropic',
       level: 'Professional',
-      blurb: 'Professional-level certification in architecting and designing scalable, production-grade Claude-powered systems.',
+      blurb:
+        'Professional-level certification in architecting and designing scalable, production-grade Claude-powered systems.',
       image: 'assets/certificates/anthropic-claude-architect.png',
     },
   ];
@@ -264,11 +271,19 @@ export class App implements OnInit, AfterViewInit, OnDestroy {
       blurb: 'Strong foundational knowledge of Data Science and Machine Learning methodologies',
       image: 'assets/certificates/sprout-internship.png',
     },
-    { title: 'Java Basics Certification', blurb: 'Demonstrated understanding of core Java fundamentals and problem-solving skills' },
-    { title: 'Angular', blurb: 'Built an Angular 19 project and gained hands-on experience with Signals, lazy loading, and modern Angular concepts' },
+    {
+      title: 'Java Basics Certification',
+      blurb: 'Demonstrated understanding of core Java fundamentals and problem-solving skills',
+    },
+    {
+      title: 'Angular',
+      blurb:
+        'Built an Angular 19 project and gained hands-on experience with Signals, lazy loading, and modern Angular concepts',
+    },
     {
       title: 'JavaScript',
-      blurb: 'Learned the fundamentals of JavaScript, including variables, functions, DOM manipulation, and event handling',
+      blurb:
+        'Learned the fundamentals of JavaScript, including variables, functions, DOM manipulation, and event handling',
       image: 'assets/certificates/guvi-javascript.webp',
     },
     {
@@ -287,7 +302,8 @@ export class App implements OnInit, AfterViewInit, OnDestroy {
     {
       icon: 'trending_up',
       title: 'Enhanced Banking Applications',
-      blurb: 'Successfully improved performance and responsiveness of banking applications used across multiple regions',
+      blurb:
+        'Successfully improved performance and responsiveness of banking applications used across multiple regions',
     },
     {
       icon: 'event_available',
@@ -349,7 +365,7 @@ export class App implements OnInit, AfterViewInit, OnDestroy {
     const rotateY = x * 18;
     const rotateX = -y * 18;
     this.tiltStyle.set(
-      `transform: perspective(700px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.04, 1.04, 1.04);`
+      `transform: perspective(700px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.04, 1.04, 1.04);`,
     );
   }
 
@@ -428,7 +444,7 @@ export class App implements OnInit, AfterViewInit, OnDestroy {
         this.introActive.set(false);
         document.body.style.overflow = '';
         sessionStorage.setItem('introPlayed', '1');
-      }, 550)
+      }, 550),
     );
   }
 
@@ -492,7 +508,7 @@ export class App implements OnInit, AfterViewInit, OnDestroy {
           }
         }
       },
-      { threshold: 0.15 }
+      { threshold: 0.15 },
     );
 
     document.querySelectorAll('.reveal').forEach((el) => this.observer?.observe(el));
@@ -507,7 +523,7 @@ export class App implements OnInit, AfterViewInit, OnDestroy {
           }
         }
       },
-      { threshold: 0.4 }
+      { threshold: 0.4 },
     );
 
     const statsEl = document.querySelector('.hero__stats');
