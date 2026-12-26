@@ -21,6 +21,7 @@ interface ExperienceItem {
   location: string;
   blurb: string;
   points: string[];
+  award?: { title: string; image: string };
 }
 
 interface ProjectItem {
@@ -178,6 +179,7 @@ export class App implements OnInit, AfterViewInit, OnDestroy {
         'Resolved production issues proactively, reducing recurring defects and improving application stability',
         'Enforced coding standards and best practices, contributing to improved code quality and reduced review cycles',
       ],
+      award: { title: 'USTAR — Super Star Award', image: 'assets/USTAR.jpeg' },
     },
     {
       role: 'Frontend Development Intern',
@@ -262,17 +264,6 @@ export class App implements OnInit, AfterViewInit, OnDestroy {
       blurb:
         'Professional-level certification in architecting and designing scalable, production-grade Claude-powered systems.',
       image: 'assets/certificates/anthropic-claude-architect.png',
-    },
-  ];
-
-  protected readonly awards: CertificationItem[] = [
-    {
-      title: 'USTAR — Super Star Award',
-      issuer: 'UST Global',
-      level: 'Super Star',
-      blurb:
-        'Recognized company-wide with the USTAR Super Star Award for outstanding contribution and impact.',
-      image: 'assets/USTAR.jpeg',
     },
   ];
 

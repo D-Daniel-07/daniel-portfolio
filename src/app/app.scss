@@ -1163,6 +1163,30 @@ main {
   }
 }
 
+.timeline__award {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  font-family: inherit;
+  color: var(--accent);
+  background: rgba(var(--accent-rgb), 0.12);
+  border: 1px solid rgba(var(--accent-rgb), 0.3);
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover,
+  &:focus-visible {
+    background: var(--accent-grad);
+    color: #1a0f0a;
+    border-color: transparent;
+  }
+}
+
 /* ---------- Projects ---------- */
 .projects {
   display: grid;
